@@ -1,0 +1,21 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {Zap,ShieldCheck,ExternalLink, X, Menu, Sparkles, Trophy, Settings} from 'lucide-react';
+type Pack={id:number;name:string;desc:string;tag:string};
+const initial:Pack[]=[
+{id:1,name:'Epic Legends',desc:'أساطير كرة القدم',tag:'EPIC'},
+{id:2,name:'Showtime Stars',desc:'نجوم ولقطات مميزة',tag:'SHOWTIME'},
+{id:3,name:'European League',desc:'نجوم الدوريات الأوروبية',tag:'SPECIAL'}
+];
+export default function Home(){
+ const [packs,setPacks]=useState(initial),[chosen,setChosen]=useState<Pack|null>(null),[taskUrl,setTaskUrl]=useState('https://www.google.com'),[progress,setProgress]=useState(0);
+ useEffect(()=>{const p=localStorage.getItem('vpne-packs');if(p)try{setPacks(JSON.parse(p))}catch{};setTaskUrl(localStorage.getItem('vpne-task-url')||'https://www.google.com')},[]);
+ return <main className="wrap">
+  <header className="row" style={{marginBottom:26}}><div className="brand">vpne<span>.</span></div><div className="row"><span className="pill"><span style={{marginLeft:6}}>●</span> المنصة تعمل</span><a className="adminlink" href="/admin">دخول الإدارة</a></div></header>
+  <section className="panel hero"><span className="pill">eFOOTBALL PACK EXPERIENCE</span><h1>اكتشف عالم <span style={{color:'#36e7bd'}}>البكجات</span></h1><p>اختر بكجك المفضل، وابدأ رحلة تعزيز الحظ عبر إكمال المهام. تجربة ترفيهية بتصميم مستوحى من أجواء كرة القدم.</p><button className="btn" onClick={()=>document.getElementById('packs')?.scrollIntoView({behavior:'smooth'})}><Zap size={17} style={{verticalAlign:'middle',marginLeft:8}}/> استكشف البكجات</button><div style={{position:'absolute',left:24,bottom:15,opacity:.12,fontSize:100,fontWeight:900}}>VPNE</div></section>
+  <section id="packs" style={{marginTop:34}}><div className="row" style={{marginBottom:16}}><div><h2 style={{margin:'0 0 4px'}}>البكجات المتاحة</h2><div className="muted" style={{fontSize:13}}>اختر بكجاً لعرض مهمة تعزيز الحظ</div></div><span className="pill">{packs.length} بكجات</span></div>
+  <div className="grid">{packs.map(p=><article className="panel pack" key={p.id}><div className="packart"><Sparkles size={46} color="#52edca"/></div><div className="row"><span className="pill">{p.tag}</span><span className="muted" style={{fontSize:12}}>vpne packs</span></div><h3 style={{margin:'12px 0 4px'}}>{p.name}</h3><p className="muted" style={{fontSize:13,margin:'0 0 16px'}}>{p.desc}</p><button className="btn" style={{width:'100%'}} onClick={()=>{setProgress(0);setChosen(p)}}><Zap size={16} style={{verticalAlign:'middle',marginLeft:7}}/> تعزيز الحظ</button></article>)}</div></section>
+  <footer className="row mobile" style={{marginTop:36,borderTop:'1px solid #1b3047',paddingTop:18}}><span className="muted" style={{fontSize:12}}>© 2026 vpne — تجربة ترفيهية</span><span className="muted" style={{fontSize:12}}>نظام تعزيز افتراضي</span></footer>
+  {chosen&&<div className="modalback" onClick={()=>setChosen(null)}><section className="panel modal" onClick={e=>e.stopPropagation()}><div className="row"><span className="pill"><Zap size={13} style={{marginLeft:5}}/> تعزيز الحظ</span><button className="btn secondary" style={{padding:8}} onClick={()=>setChosen(null)} aria-label="إغلاق"><X size={18}/></button></div><div className="packart" style={{marginTop:18,height:125}}><Sparkles size={54} color="#52edca"/></div><h2 style={{textAlign:'center',margin:'12px 0 4px'}}>أكمل مهمة لتعزيز حظك!</h2><p className="muted" style={{textAlign:'center',fontSize:13}}>أكمل المهمة الخارجية للانتقال إلى الخطوة التالية.</p><div className="row" style={{margin:'20px 0 9px'}}><b>مستوى الحظ</b><b style={{color:'#52edca',fontSize:22}}>{progress}%</b></div><div className="progress"><div style={{width:progress+'%'}}/></div><div className="muted" style={{textAlign:'center',fontSize:12,marginTop:8}}>{progress} / 100</div><button className="btn" style={{width:'100%',marginTop:20}} onClick={()=>window.open(taskUrl,'_blank','noopener,noreferrer')}><ExternalLink size={16} style={{verticalAlign:'middle',marginLeft:8}}/> اضغط لإكمال</button><button className="btn secondary" style={{width:'100%',marginTop:10}} onClick={()=>setChosen(null)}>إغلاق</button><p className="muted" style={{fontSize:10,textAlign:'center',marginBottom:0}}>الرابط يفتح في صفحة جديدة. التقدم تجريبي ولا يتم احتسابه تلقائياً.</p></section></div>}
+ </main>
+}
